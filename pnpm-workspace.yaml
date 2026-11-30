@@ -25,7 +25,7 @@ cleanupUnusedCatalogs: true
 
 catalog:
   '@napi-rs/cli': '^3.11.1'
-  '@rsbuild/core': '~2.3.5'
+  '@rsbuild/core': '~2.3.6'
   '@rsbuild/plugin-react': '^2.1.1'
   '@rsbuild/plugin-sass': '^2.0.1'
   '@rslib/core': '~1.1.0'
