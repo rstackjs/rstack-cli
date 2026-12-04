@@ -28,7 +28,7 @@
     "@rsbuild/plugin-solid": "^2.1.1",
     "@solidjs/testing-library": "^0.8.10",
     "@testing-library/jest-dom": "^8.0.0",
-    "@types/node": "^26.6.10",
+    "@types/node": "^26.6.11",
     "happy-dom": "^21.0.4",
     "rstack": "^0.9.5",
     "solid-js": "^2.0.4",
