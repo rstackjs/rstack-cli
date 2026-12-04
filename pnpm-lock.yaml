@@ -603,7 +603,7 @@ importers:
         specifier: 'catalog:'
         version: 2.1.0
       happy-dom:
-        specifier: 21.0.4
+        specifier: 'catalog:'
         version: 21.0.4
       import-meta-resolve:
         specifier: 'catalog:'
