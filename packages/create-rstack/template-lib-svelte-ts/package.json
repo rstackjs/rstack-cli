@@ -27,7 +27,7 @@
     "@types/node": "^26.6.11",
     "happy-dom": "^21.0.4",
     "prettier-plugin-svelte": "^4.2.0",
-    "rstack": "^0.9.5",
+    "rstack": "^0.10.0",
     "svelte": "^5.60.0",
     "svelte-check": "^4.7.9",
     "svelte2tsx": "^0.7.64",
