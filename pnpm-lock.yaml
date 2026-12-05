@@ -227,14 +227,14 @@ catalogs:
       specifier: ^1.0.0
       version: 1.0.0
     '@rstest/adapter-rsbuild':
-      specifier: ~0.12.6
-      version: 0.12.6
+      specifier: 1.0.0-beta.2
+      version: 1.0.0-beta.2
     '@rstest/adapter-rslib':
-      specifier: ~0.12.6
-      version: 0.12.6
+      specifier: 1.0.0-beta.2
+      version: 1.0.0-beta.2
     '@rstest/core':
-      specifier: ~0.12.6
-      version: 0.12.6
+      specifier: 1.0.0-beta.2
+      version: 1.0.0-beta.2
     '@swc-next/parser':
       specifier: ~0.9.1
       version: 0.9.1
@@ -564,7 +564,7 @@ importers:
         version: 0.11.0(jiti@2.7.0)
       '@rstest/core':
         specifier: 'catalog:'
-        version: 0.12.6(happy-dom@21.0.4)
+        version: 1.0.0-beta.2(happy-dom@21.0.4)
       '@swc-next/parser':
         specifier: 'catalog:'
         version: 0.9.1
@@ -589,10 +589,10 @@ importers:
         version: 1.0.0
       '@rstest/adapter-rsbuild':
         specifier: 'catalog:'
-        version: 0.12.6(@rsbuild/core@2.3.8)(@rstest/core@0.12.6)
+        version: 1.0.0-beta.2(@rsbuild/core@2.3.8)(@rstest/core@1.0.0-beta.2)
       '@rstest/adapter-rslib':
         specifier: 'catalog:'
-        version: 0.12.6(@rslib/core@1.1.1)(@rstest/core@0.12.6)(typescript@7.0.2)
+        version: 1.0.0-beta.2(@rslib/core@1.1.1)(@rstest/core@1.0.0-beta.2)(typescript@7.0.2)
       '@types/micromatch':
         specifier: 'catalog:'
         version: 4.0.10
@@ -1624,28 +1624,28 @@ packages:
   '@rstackjs/test-utils@1.0.0':
     resolution: {integrity: sha512-g7oEZzqwke/pRVGAsvEpML+37PDOo9BwR8nKignbtXlKmW9Cb202pRRUSVEsWG//7pnyIi+q4P7b1H/h1ianGA==}
 
-  '@rstest/adapter-rsbuild@0.12.6':
-    resolution: {integrity: sha512-Dj4i3h8ttF3Aq8U+ZotlNMK0Od4CN7SUJyHkQvwnjBP3Q/czGmgS1fDN5jlwFqDgkUTrpkQAjrhhi/m7fD4H7w==}
+  '@rstest/adapter-rsbuild@1.0.0-beta.2':
+    resolution: {integrity: sha512-cktdzcrAFfC6nJtimy0Z9+ZTVSrqFvbwHZY8+MCrm7zLJdFuunUbjAbOBVKIM1O9thN9hMfV50oRbu3i1ID80A==}
     peerDependencies:
       '@rsbuild/core': ^1.0.0 || ^2.0.0
-      '@rstest/core': ^0.12.0
+      '@rstest/core': ^1.0.0-beta.0
 
-  '@rstest/adapter-rslib@0.12.6':
-    resolution: {integrity: sha512-nU30P6gen7NF2BJVfzVkbZDg2F/jodO3RZutvOv7mlqnQS7OM/JoX/d5GzerpKSNi93K/1q/7NCRwASmvxVj3Q==}
+  '@rstest/adapter-rslib@1.0.0-beta.2':
+    resolution: {integrity: sha512-KjKGbW1bPSr3yV0YaTcG+jlxNf6Ik22EzM3zWBakm5Dq188NNcl+IZg8op7S/9HhftbFpimiIQ0TvO/HbpetLg==}
     peerDependencies:
       '@rslib/core': '>=0.18.6 || ^1.0.0-0'
-      '@rstest/core': ^0.12.0
+      '@rstest/core': ^1.0.0-beta.0
       typescript: ^5.0.0 || ^6.0.0 || ^7.0.0
     peerDependenciesMeta:
       typescript:
         optional: true
 
-  '@rstest/core@0.12.6':
-    resolution: {integrity: sha512-pOOij4Gj7h9fOJiRhcQ7zmVK+l3wSINpocwlsgq34ri60UOl9FACf5qyu7LMS2A3P4feqPdKmwS7QAT3vPk5ww==}
+  '@rstest/core@1.0.0-beta.2':
+    resolution: {integrity: sha512-FVQ6NGf+ABnwfp3CMWMjE5sgyYQklODXl4sECaNOE6TTamloZ56BP29YKKRwEREET7Aol6c/RcgJMueMLU/7yQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
-      happy-dom: ^20.8.3
+      happy-dom: '>=20.0.0'
       jsdom: '>=15.0.0'
     peerDependenciesMeta:
       happy-dom:
@@ -4362,19 +4362,19 @@ snapshots:
 
   '@rstackjs/test-utils@1.0.0': {}
 
-  '@rstest/adapter-rsbuild@0.12.6(@rsbuild/core@2.3.8)(@rstest/core@0.12.6)':
+  '@rstest/adapter-rsbuild@1.0.0-beta.2(@rsbuild/core@2.3.8)(@rstest/core@1.0.0-beta.2)':
     dependencies:
       '@rsbuild/core': 2.3.8
-      '@rstest/core': 0.12.6(happy-dom@21.0.4)
+      '@rstest/core': 1.0.0-beta.2(happy-dom@21.0.4)
 
-  '@rstest/adapter-rslib@0.12.6(@rslib/core@1.1.1)(@rstest/core@0.12.6)(typescript@7.0.2)':
+  '@rstest/adapter-rslib@1.0.0-beta.2(@rslib/core@1.1.1)(@rstest/core@1.0.0-beta.2)(typescript@7.0.2)':
     dependencies:
       '@rslib/core': 1.1.1(typescript@7.0.2)
-      '@rstest/core': 0.12.6(happy-dom@21.0.4)
+      '@rstest/core': 1.0.0-beta.2(happy-dom@21.0.4)
     optionalDependencies:
       typescript: 7.0.2
 
-  '@rstest/core@0.12.6(happy-dom@21.0.4)':
+  '@rstest/core@1.0.0-beta.2(happy-dom@21.0.4)':
     dependencies:
       '@rsbuild/core': 2.3.8
       '@types/chai': 5.2.3
