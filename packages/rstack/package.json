@@ -74,7 +74,7 @@
     "@types/micromatch": "catalog:",
     "@types/node": "catalog:",
     "fast-json-stable-stringify": "catalog:",
-    "happy-dom": "20.14.5",
+    "happy-dom": "catalog:",
     "import-meta-resolve": "catalog:",
     "is-binary-path": "catalog:",
     "lint-staged": "catalog:",
