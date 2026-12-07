@@ -58,7 +58,7 @@ catalog:
   'lint-staged': '^17.6.3'
   'micromatch': '4.0.8'
   pkg-pr-new: 0.0.95
-  prettier: '3.10.1'
+  prettier: '3.10.2'
   'prettier-plugin-tailwindcss': '0.8.1'
   'prettier-plugin-svelte': '^4.2.0'
   'react': '^19.3.1'
