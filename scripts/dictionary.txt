@@ -39,6 +39,7 @@ solidjs
 Trae
 turborepo
 typicode
+vize
 worktank
 worktree
 yuku
