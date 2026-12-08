@@ -1,8 +1,19 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import prettierPkgJson from 'prettier/package.json' with { type: 'json' };
 import { expect, test } from 'rstack/test';
 import pkgJson from '../../package.json' with { type: 'json' };
+
+const swcFormatterPkgJson = JSON.parse(
+  readFileSync(
+    path.resolve(
+      import.meta.dirname,
+      '../../node_modules/@swc-next/formatter-prettier-plugin/package.json',
+    ),
+    'utf8',
+  ),
+) as { version: string };
 import {
   cacheHashLength,
   cacheNamespace,
@@ -88,6 +99,7 @@ test('includes formatter implementation versions in the namespace', () => {
     fmtCacheVersion,
     pkgJson.version,
     prettierPkgJson.version,
+    swcFormatterPkgJson.version,
   ]);
 });
 

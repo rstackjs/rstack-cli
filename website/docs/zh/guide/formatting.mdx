@@ -14,7 +14,7 @@ Rstack CLI 提供了基于 [Prettier](https://prettier.io/) 的格式化工具�
 
 `rs fmt` 兼容 Prettier 的选项和插件，并提供更多内置能力，例如支持[排序 package.json 字段](#sort-package-json)。
 
-SWC Next 格式化器仍处于实验阶段，输出可能与 Prettier 不同。Markdown 和 MDX 中的 JavaScript、JSX、TypeScript 和 TSX 代码块也使用 SWC Next；外围文档以及 MDX 的 import/export 和 JSX 节点仍由 Prettier 处理。除非将 `embeddedLanguageFormatting` 设为 `'off'`，Prettier 也会格式化 JavaScript 和 TypeScript 模板中识别出的嵌入语言，包括 HTML、CSS 和 GraphQL。对使用 SWC 格式化的文件，范围格式化（正数 `rangeStart` 或任何有限值的 `rangeEnd`）和 pragma 选项会明确报错。覆盖 JavaScript 或 TypeScript 解析器的项目插件仍保留优先级；其他宿主语言（包括 Vue 和 Svelte 中的脚本）继续使用对应的 Prettier 格式化器。如需使用范围格式化或 pragma 选项，请在 `define.fmt()` 或文件 override 中设置 `parser: 'babel'` 或 `parser: 'typescript'`。
+SWC Next 格式化器仍处于实验阶段，输出可能与 Prettier 不同。Markdown 和 MDX 中的 JavaScript、JSX、TypeScript 和 TSX 代码块也使用 SWC Next；外围文档以及 MDX 的 import/export 和 JSX 节点仍由 Prettier 处理。除非将 `embeddedLanguageFormatting` 设为 `'off'`，Prettier 也会格式化 JavaScript 和 TypeScript 模板中识别出的嵌入语言，包括 HTML、CSS 和 GraphQL。在默认解析器选择下，范围格式化（正数 `rangeStart` 或任何有限值的 `rangeEnd`）和 pragma 选项会自动回退到 Prettier 内置的 JavaScript 和 TypeScript 解析器；显式指定 SWC 解析器（`swc`、`swc-ts`、`swc-tsx`、`swc-next`、`swc-next-ts`）时，这些选项会明确报错。覆盖 JavaScript/TypeScript 解析器或 `estree` printer 的项目插件仍保留优先级；其他宿主语言（包括 HTML、Vue 和 Svelte 中的脚本）继续使用对应的 Prettier 格式化器。
 
 ## 基本用法 \{#basic-usage}
 

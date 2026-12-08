@@ -48,6 +48,21 @@ test('keeps SWC enabled for plugins that do not override JavaScript parsers', as
   ).resolves.toContain(swcNextPlugin);
 });
 
+test('preserves plugin specifiers and skips SWC for ESTree printer plugins', async () => {
+  const pluginSpecifier = import.meta.resolve('prettier-plugin-tailwindcss');
+  const plugins = await getPrettierPlugins(
+    { plugins: [pluginSpecifier] },
+    'example.js',
+  );
+  expect(plugins).not.toContain(swcNextPlugin);
+  expect(plugins).toContain(pluginSpecifier);
+
+  const estreePrinterPlugin = { printers: { estree: { print: () => '' } } };
+  await expect(
+    getPrettierPlugins({ plugins: [estreePrinterPlugin] }, 'example.js'),
+  ).resolves.not.toContain(swcNextPlugin);
+});
+
 test.each([
   ['js', 'swc'],
   ['javascript', 'swc'],
@@ -106,6 +121,37 @@ test('preserves Markdown host behavior and formats nested fences', async () => {
     formatted,
   });
 });
+
+test.each([
+  [
+    { requirePragma: true },
+    '<!-- @format -->\n\n```js\nconst value={answer:42}\n```\n',
+    '<!-- @format -->\n\n```js\nconst value = { answer: 42 };\n```\n',
+  ],
+  [
+    { insertPragma: true },
+    '```js\nconst value={answer:42}\n```\n',
+    '<!-- @format -->\n\n```js\nconst value = { answer: 42 };\n```\n',
+  ],
+  [
+    { checkIgnorePragma: true },
+    '```js\nconst value={answer:42}\n```\n',
+    '```js\nconst value = { answer: 42 };\n```\n',
+  ],
+])(
+  'falls back from SWC for Markdown fences with pragma options: %j',
+  async (options, source, formatted) => {
+    const parse = rs.spyOn(swcNextPlugin.parsers!.swc, 'parse');
+    try {
+      await expect(
+        formatFmtSource({ path: 'example.md', options }, () => source),
+      ).resolves.toMatchObject({ formatted });
+      expect(parse).not.toHaveBeenCalled();
+    } finally {
+      parse.mockRestore();
+    }
+  },
+);
 
 test('honors embeddedLanguageFormatting and project JS parsers in Markdown', async () => {
   const source = '```js\nconst value={answer:42}\n```\n';
@@ -338,19 +384,24 @@ test('formats CSS around a template interpolation and respects embeddedLanguageF
 
 test('honors a project parser plugin and its embedded-language support', async () => {
   const source = 'const query = /* GraphQL */ `query{user{id name}}`';
-  const result = await formatFmtSource(
-    {
-      path: 'example.js',
-      options: {
-        plugins: [await import('prettier/plugins/babel')],
-        rangeEnd: 1000,
+  const parse = rs.spyOn(swcNextPlugin.parsers!.swc, 'parse');
+  try {
+    const result = await formatFmtSource(
+      {
+        path: 'example.js',
+        options: {
+          plugins: [await import('prettier/plugins/babel')],
+        },
       },
-    },
-    () => source,
-  );
-  expect(result).toMatchObject({
-    formatted: await format(source, { parser: 'babel' }),
-  });
+      () => source,
+    );
+    expect(result).toMatchObject({
+      formatted: await format(source, { parser: 'babel' }),
+    });
+    expect(parse).not.toHaveBeenCalled();
+  } finally {
+    parse.mockRestore();
+  }
 });
 
 test('formats source-phase imports without dropping the phase', async () => {

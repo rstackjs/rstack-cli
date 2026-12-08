@@ -12,23 +12,33 @@ const swcNextTypeScriptParser: (typeof parsers)[string] = {
   },
 };
 
+const markdownFenceAliases: Record<string, string[]> = {
+  JavaScript: ['js', 'node'],
+  TypeScript: ['ts'],
+  TSX: ['typescriptreact'],
+};
+
+const swcLanguages = swc.languages!.map((language) => {
+  const aliases = markdownFenceAliases[language.name];
+  if (!aliases) {
+    return language;
+  }
+  return {
+    ...language,
+    aliases: Array.from(new Set([...(language.aliases ?? []), ...aliases])),
+  };
+});
+
+if (!swcLanguages.some((language) => language.name === 'JSX')) {
+  swcLanguages.push({ name: 'JSX', parsers: ['swc'], extensions: ['.jsx'] });
+}
+
 // Keep the existing parser names available to configurations using them explicitly.
 const swcNextPlugin: Plugin = {
   ...swc,
   // Markdown resolves fence languages by name and alias before file extension.
   // The published plugin omits these aliases and a separate JSX language entry.
-  languages: [
-    ...swc.languages!.map((language) => ({
-      ...language,
-      aliases:
-        language.name === 'JavaScript'
-          ? ['js', 'node']
-          : language.name === 'TypeScript'
-            ? ['ts']
-            : ['typescriptreact'],
-    })),
-    { name: 'JSX', parsers: ['swc'], extensions: ['.jsx'] },
-  ],
+  languages: swcLanguages,
   parsers: {
     ...parsers,
     'swc-next': parsers.swc,
