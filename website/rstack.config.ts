@@ -1,12 +1,10 @@
 // Configuration guide: https://rstack.rs/config
 import { pluginSass } from '@rsbuild/plugin-sass';
-import type { UserConfig } from '@rspress/core';
 import { pluginClientRedirects } from '@rspress/plugin-client-redirects';
 import path from 'node:path';
 import { define } from 'rstack';
 import { pluginOpenGraph } from 'rsbuild-plugin-open-graph';
 import { pluginFontOpenSans } from 'rspress-plugin-font-open-sans';
-import { withZephyr } from 'zephyr-rspress-plugin';
 
 const title = 'Rstack CLI';
 const description =
@@ -26,9 +24,6 @@ define.doc({
   description,
   lang: 'en',
   plugins: [
-    ...(process.env.ZEPHYR_DEPLOY === 'true'
-      ? [withZephyr<UserConfig>({ target: 'web' })]
-      : []),
     // Keep a fallback for local dev/preview and deployments without Pages redirects.
     pluginClientRedirects({
       redirects: [
