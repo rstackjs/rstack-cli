@@ -1,7 +1,18 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from '@rslib/core';
 import prettierPkgJson from 'prettier/package.json' with { type: 'json' };
 import pkgJson from './package.json' with { type: 'json' };
+
+const swcFormatterPkgJson = JSON.parse(
+  readFileSync(
+    resolve(
+      import.meta.dirname,
+      'node_modules/@swc-next/formatter-prettier-plugin/package.json',
+    ),
+    'utf8',
+  ),
+) as { version: string };
 
 const fullyMinifiedChunks =
   /(?:fmt(?:Lsp|Plugins)?|sortPackageJsonPlugin|staged)\.js$/;
@@ -38,6 +49,7 @@ export default defineConfig({
     define: {
       PRETTIER_VERSION: JSON.stringify(prettierPkgJson.version),
       RSTACK_VERSION: JSON.stringify(pkgJson.version),
+      SWC_FORMATTER_VERSION: JSON.stringify(swcFormatterPkgJson.version),
     },
   },
   output: {
