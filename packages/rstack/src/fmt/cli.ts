@@ -11,7 +11,11 @@ import { fmtCacheFileName } from './cacheStore.ts';
 import { resolveFmtConfig } from './config.ts';
 import { discoverFmtFiles } from './discovery.ts';
 import { formatDuration } from './duration.ts';
-import { createRelativePathResolver, toPosixPath } from './pathHelpers.ts';
+import {
+  createDirMatcher,
+  createRelativePathResolver,
+  toPosixPath,
+} from './pathHelpers.ts';
 import { runFmtFiles } from './runner.ts';
 import type { FmtMode, FmtRunResult, ResolvedFmtConfig } from './types.ts';
 
@@ -345,15 +349,10 @@ const runFmtCLI = async (
     const cacheDirPath = cacheLocation
       ? path.resolve(cwd, cacheLocation)
       : undefined;
-    if (cacheDirPath) {
-      const cacheDirPrefix = cacheDirPath.endsWith(path.sep)
-        ? cacheDirPath
-        : `${cacheDirPath}${path.sep}`;
-      if (cwd === cacheDirPath || cwd.startsWith(cacheDirPrefix)) {
-        throw new Error(
-          'The --cache-location directory cannot be the current working directory or an ancestor.',
-        );
-      }
+    if (cacheDirPath && createDirMatcher(cacheDirPath)(cwd)) {
+      throw new Error(
+        'The --cache-location directory cannot be the current working directory or an ancestor.',
+      );
     }
 
     if (clearCache) {
