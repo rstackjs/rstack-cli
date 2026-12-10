@@ -1,3 +1,5 @@
+import type { Position, TextEdit } from 'vscode-languageserver/node';
+
 /** A replacement expressed as UTF-16 offsets into the original source. */
 interface MinimalEdit {
   start: number;
@@ -95,18 +97,6 @@ const computeMinimalEdit = (
   };
 };
 
-/** An LSP position; `character` counts UTF-16 code units, like JS offsets. */
-interface Position {
-  line: number;
-  character: number;
-}
-
-/** A minimal edit expressed as the LSP range/newText the editor applies. */
-interface MinimalTextEdit {
-  range: { start: Position; end: Position };
-  newText: string;
-}
-
 /**
  * Reduces a reformat to the single LSP text edit that actually changed.
  *
@@ -117,7 +107,7 @@ interface MinimalTextEdit {
 const computeMinimalTextEdit = (
   source: string,
   formatted: string,
-): MinimalTextEdit | undefined => {
+): TextEdit | undefined => {
   const edit = computeMinimalEdit(source, formatted);
   if (!edit) {
     return undefined;
@@ -149,4 +139,3 @@ const computeMinimalTextEdit = (
 };
 
 export { computeMinimalEdit, computeMinimalTextEdit };
-export type { MinimalEdit, MinimalTextEdit };
