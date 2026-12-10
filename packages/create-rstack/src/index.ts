@@ -160,16 +160,6 @@ const getTemplateName = async ({ template }: Argv): Promise<string> => {
 };
 
 const getStagedConfig = (templateName: string): string => {
-  const scriptExtensions = [
-    'js',
-    'jsx',
-    'ts',
-    'tsx',
-    'mjs',
-    'cjs',
-    'mts',
-    'cts',
-  ];
   const formatExtensions = [
     'json',
     'jsonc',
@@ -180,19 +170,17 @@ const getStagedConfig = (templateName: string): string => {
     'yml',
     'yaml',
   ];
-  const componentExtensions = ['svelte', 'vue'];
-  const templateFormatExtensions = [
-    ...formatExtensions,
-    ...componentExtensions.filter((extension) =>
-      templateName.includes(extension),
-    ),
-  ];
+  for (const extension of ['svelte', 'vue']) {
+    if (templateName.includes(extension)) {
+      formatExtensions.push(extension);
+    }
+  }
 
   return [
     '',
     'define.staged({',
-    `  '*.{${scriptExtensions.join(',')}}': ['rs lint --fix', 'rs fmt'],`,
-    `  '*.{${templateFormatExtensions.join(',')}}': 'rs fmt',`,
+    "  '*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}': ['rs lint --fix', 'rs fmt'],",
+    `  '*.{${formatExtensions.join(',')}}': 'rs fmt',`,
     '});',
     '',
   ].join('\n');
