@@ -27,16 +27,15 @@ const formatFile = async ({
   shouldWrite,
   cache,
 }: FormatFileTask): Promise<FmtWorkerResult> => {
-  let source: string | undefined;
   let sourceBuffer: Buffer | undefined;
   let contentHash: string | undefined;
 
-  const readSource = (shouldHash = !shouldWrite): string => {
+  const readSource = (): string => {
     if (sourceBuffer !== undefined) {
       return sourceBuffer.toString('utf8');
     }
 
-    if (!cache || !shouldHash) {
+    if (!cache || shouldWrite) {
       return readFileSync(file.path, 'utf8');
     }
 
@@ -69,7 +68,7 @@ const formatFile = async ({
   }
 
   const { formatFmtSource } = await getFormatModule();
-  const result = await formatFmtSource(file, () => (source ??= readSource()));
+  const result = await formatFmtSource(file, readSource);
   if (result.status === 'unsupported') {
     return cache
       ? {
