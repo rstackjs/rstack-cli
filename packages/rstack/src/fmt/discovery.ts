@@ -1,13 +1,8 @@
-import path from 'node:path';
 import { discoverFmtPaths } from './discoverPaths.ts';
 import { createFmtFileResolver } from './fileResolver.ts';
 import { createIgnoreMatcher } from './ignore.ts';
+import { createDirMatcher } from './pathHelpers.ts';
 import type { DiscoverFmtFilesOptions, FmtFileRequest } from './types.ts';
-
-const createDirMatcher = (dirPath: string): ((filePath: string) => boolean) => {
-  const prefix = dirPath.endsWith(path.sep) ? dirPath : `${dirPath}${path.sep}`;
-  return (filePath) => filePath === dirPath || filePath.startsWith(prefix);
-};
 
 /** Discovers worker-ready files without automatically reading Prettier config or ignore files. */
 const discoverFmtFiles = async ({
