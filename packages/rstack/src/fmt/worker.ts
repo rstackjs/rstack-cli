@@ -1,8 +1,8 @@
 // Derived from @prettier/cli, see THIRD_PARTY_NOTICES.md
 
-import { hash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { cachedImport } from '../cachedImport.ts';
+import { createCacheHash } from './cacheHash.ts';
 import type { FmtCacheEntry } from './cacheStore.ts';
 import { hasDottedBasename } from './pathHelpers.ts';
 import type { FmtFileCache, FmtFileRequest, FmtWorkerResult } from './types.ts';
@@ -15,9 +15,6 @@ interface FormatFileTask {
 
 const getFormatModule = cachedImport(() => import('./format.ts'));
 
-const hashContent = (content: string | Uint8Array): string =>
-  hash('sha256', content, 'base64url').slice(0, 16);
-
 /**
  * Synchronous file I/O avoids libuv scheduling overhead in workers and single-file
  * main-thread runs. This favors throughput over crash-safe file replacement.
@@ -27,21 +24,20 @@ const formatFile = async ({
   shouldWrite,
   cache,
 }: FormatFileTask): Promise<FmtWorkerResult> => {
-  let source: string | undefined;
   let sourceBuffer: Buffer | undefined;
   let contentHash: string | undefined;
 
-  const readSource = (shouldHash = !shouldWrite): string => {
+  const readSource = (): string => {
     if (sourceBuffer !== undefined) {
       return sourceBuffer.toString('utf8');
     }
 
-    if (!cache || !shouldHash) {
+    if (!cache || shouldWrite) {
       return readFileSync(file.path, 'utf8');
     }
 
     sourceBuffer = readFileSync(file.path);
-    contentHash = hashContent(sourceBuffer);
+    contentHash = createCacheHash(sourceBuffer);
     return sourceBuffer.toString('utf8');
   };
 
@@ -54,14 +50,14 @@ const formatFile = async ({
         }
       } else {
         sourceBuffer = readFileSync(file.path);
-        contentHash = hashContent(sourceBuffer);
+        contentHash = createCacheHash(sourceBuffer);
         if (entry[0] === contentHash) {
           return { status: 'unsupported' };
         }
       }
     } else {
       sourceBuffer = readFileSync(file.path);
-      contentHash = hashContent(sourceBuffer);
+      contentHash = createCacheHash(sourceBuffer);
       if (entry[0] === contentHash && (!shouldWrite || entry[2] === 'clean')) {
         return { status: entry[2] === 'clean' ? 'unchanged' : 'changed' };
       }
@@ -69,7 +65,7 @@ const formatFile = async ({
   }
 
   const { formatFmtSource } = await getFormatModule();
-  const result = await formatFmtSource(file, () => (source ??= readSource()));
+  const result = await formatFmtSource(file, readSource);
   if (result.status === 'unsupported') {
     return cache
       ? {
@@ -78,7 +74,7 @@ const formatFile = async ({
             hasDottedBasename(file.path)
               ? ''
               : (contentHash ??
-                hashContent(sourceBuffer ?? readFileSync(file.path))),
+                createCacheHash(sourceBuffer ?? readFileSync(file.path))),
             cache.optionsHash,
             'unsupported',
           ],
@@ -101,7 +97,7 @@ const formatFile = async ({
   // non-idempotent output, so writing it does not prove that it is clean.
   // Keeping the input hash makes the next run verify the newly written content.
   const cacheEntry: FmtCacheEntry = [
-    contentHash ?? hashContent(result.source),
+    contentHash ?? createCacheHash(result.source),
     cache.optionsHash,
     unchanged ? 'clean' : 'dirty',
   ];

@@ -20,9 +20,19 @@ const createRelativePathResolver = (rootPath: string): RelativePathResolver => {
         : path.relative(rootPath, filePath);
 };
 
+const createDirMatcher = (dirPath: string): ((filePath: string) => boolean) => {
+  const prefix = dirPath.endsWith(path.sep) ? dirPath : `${dirPath}${path.sep}`;
+  return (filePath) => filePath === dirPath || filePath.startsWith(prefix);
+};
+
 /** Prettier only inspects a file's shebang when its basename contains no dot. */
 const hasDottedBasename = (filePath: string): boolean =>
   path.basename(filePath).includes('.');
 
-export { createRelativePathResolver, hasDottedBasename, toPosixPath };
+export {
+  createDirMatcher,
+  createRelativePathResolver,
+  hasDottedBasename,
+  toPosixPath,
+};
 export type { RelativePathResolver };

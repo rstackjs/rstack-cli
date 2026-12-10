@@ -11,7 +11,11 @@ import { fmtCacheFileName } from './cacheStore.ts';
 import { resolveFmtConfig } from './config.ts';
 import { discoverFmtFiles } from './discovery.ts';
 import { formatDuration } from './duration.ts';
-import { createRelativePathResolver, toPosixPath } from './pathHelpers.ts';
+import {
+  createDirMatcher,
+  createRelativePathResolver,
+  toPosixPath,
+} from './pathHelpers.ts';
 import { runFmtFiles } from './runner.ts';
 import type { FmtMode, FmtRunResult, ResolvedFmtConfig } from './types.ts';
 
@@ -199,10 +203,10 @@ const logFmtResult = (
   result: FmtRunResult,
   mode: FmtMode,
   cwd: string,
-  processedFileCount: number,
   durationMilliseconds: number,
   fixOption?: string,
 ): void => {
+  const { processedFileCount } = result;
   let writtenCount = 0;
   let differentCount = 0;
   const resolveDisplayPath = createDisplayPathResolver(cwd);
@@ -345,15 +349,10 @@ const runFmtCLI = async (
     const cacheDirPath = cacheLocation
       ? path.resolve(cwd, cacheLocation)
       : undefined;
-    if (cacheDirPath) {
-      const cacheDirPrefix = cacheDirPath.endsWith(path.sep)
-        ? cacheDirPath
-        : `${cacheDirPath}${path.sep}`;
-      if (cwd === cacheDirPath || cwd.startsWith(cacheDirPrefix)) {
-        throw new Error(
-          'The --cache-location directory cannot be the current working directory or an ancestor.',
-        );
-      }
+    if (cacheDirPath && createDirMatcher(cacheDirPath)(cwd)) {
+      throw new Error(
+        'The --cache-location directory cannot be the current working directory or an ancestor.',
+      );
     }
 
     if (clearCache) {
@@ -432,14 +431,7 @@ const runFmtCLI = async (
     }
 
     const durationMilliseconds = performance.now() - startTime;
-    logFmtResult(
-      result,
-      mode,
-      cwd,
-      result.processedFileCount,
-      durationMilliseconds,
-      fixOption,
-    );
+    logFmtResult(result, mode, cwd, durationMilliseconds, fixOption);
     process.exitCode = result.exitCode;
   } catch (error) {
     logger.error(error);

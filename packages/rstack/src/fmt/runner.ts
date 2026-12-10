@@ -316,10 +316,7 @@ const runFmtFiles = async ({
     };
   }
 
-  const result =
-    files.length === 0
-      ? { files: [], processedFileCount: 0 }
-      : await runFmtTasks(files, shouldWrite, maxWorkers, runCache);
+  const result = await runFmtTasks(files, shouldWrite, maxWorkers, runCache);
   await runCache?.store.save().catch(() => false);
 
   return {
