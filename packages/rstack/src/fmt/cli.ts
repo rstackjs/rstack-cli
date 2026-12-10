@@ -199,10 +199,10 @@ const logFmtResult = (
   result: FmtRunResult,
   mode: FmtMode,
   cwd: string,
-  processedFileCount: number,
   durationMilliseconds: number,
   fixOption?: string,
 ): void => {
+  const { processedFileCount } = result;
   let writtenCount = 0;
   let differentCount = 0;
   const resolveDisplayPath = createDisplayPathResolver(cwd);
@@ -432,14 +432,7 @@ const runFmtCLI = async (
     }
 
     const durationMilliseconds = performance.now() - startTime;
-    logFmtResult(
-      result,
-      mode,
-      cwd,
-      result.processedFileCount,
-      durationMilliseconds,
-      fixOption,
-    );
+    logFmtResult(result, mode, cwd, durationMilliseconds, fixOption);
     process.exitCode = result.exitCode;
   } catch (error) {
     logger.error(error);
