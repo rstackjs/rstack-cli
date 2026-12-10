@@ -2,12 +2,14 @@ import { type ExecSyncOptions, execSync } from 'node:child_process';
 import path from 'node:path';
 import type { LogHelper } from '@rstackjs/test-utils';
 
+export const BUILD_END_LOG = 'built in';
+
 export const RSTACK_BIN_PATH: string = path.join(
   import.meta.dirname,
   '../../bin/rs.js',
 );
 
-export type ExecCliOptions = ExecSyncOptions & {
+type ExecCliOptions = ExecSyncOptions & {
   logHelper?: LogHelper;
 };
 

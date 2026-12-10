@@ -1,32 +1,23 @@
-import {
-  type ChildProcess,
-  type SpawnOptions,
-  spawn as nodeSpawn,
-} from 'node:child_process';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
-import { prepareDist as basePrepareDist } from '@rstackjs/test-utils';
+import {
+  type ExtendedLogHelper,
+  prepareDist as basePrepareDist,
+  proxyConsole,
+} from '@rstackjs/test-utils';
 import { test as baseTest } from 'rstack/test';
 import {
   execCli as baseExecCli,
   type ExecCli,
   RSTACK_BIN_PATH,
 } from './cli.ts';
-import { type ExtendedLogHelper, proxyConsole } from './logs.ts';
-
-type Exec = (
-  command: string,
-  options?: SpawnOptions,
-) => {
-  childProcess: ChildProcess;
-};
 
 type PrepareDist = (distFolderName?: string) => Promise<string>;
 
-export type CliTestFixtures = {
+type CliTestFixtures = {
   cwd: string;
-  exec: Exec;
   execCli: ExecCli;
-  execCliAsync: Exec;
+  execCliAsync: (command: string) => void;
   logHelper: ExtendedLogHelper;
   prepareDist: PrepareDist;
 };
@@ -40,18 +31,6 @@ function makeBox(title: string) {
     footer: `${border}\n`,
   };
 }
-
-const setupExecOptions = <T extends SpawnOptions>(
-  options: T,
-  cwd: string,
-): T => {
-  // inherit process.env from current process
-  const { NODE_ENV: _, ...restEnv } = process.env;
-  options.env ||= {};
-  options.env = { ...restEnv, ...options.env };
-  options.cwd ||= cwd;
-  return options;
-};
 
 export const test: CliTest = baseTest.extend<CliTestFixtures>({
   cwd: async ({ expect }, use) => {
@@ -95,14 +74,16 @@ export const test: CliTest = baseTest.extend<CliTestFixtures>({
 
     await use(execCli);
   },
-  exec: async ({ cwd, logHelper }, use) => {
+  execCliAsync: async ({ cwd, logHelper }, use) => {
     const closes: Array<() => void> = [];
 
-    const exec: Exec = (command, options = {}) => {
-      const childProcess = nodeSpawn(
-        command,
-        setupExecOptions({ shell: true, ...options }, cwd),
-      );
+    const exec = (command: string): void => {
+      const { NODE_ENV: _, ...env } = process.env;
+      const childProcess = spawn(`node "${RSTACK_BIN_PATH}" ${command}`, {
+        cwd,
+        env,
+        shell: true,
+      });
 
       const onData = (data: Buffer) => {
         logHelper.addLog(data.toString());
@@ -116,8 +97,6 @@ export const test: CliTest = baseTest.extend<CliTestFixtures>({
         childProcess.stderr?.off('data', onData);
         childProcess.kill();
       });
-
-      return { childProcess };
     };
 
     try {
@@ -127,10 +106,5 @@ export const test: CliTest = baseTest.extend<CliTestFixtures>({
         close();
       }
     }
-  },
-  execCliAsync: async ({ exec }, use) => {
-    const execCliAsync: Exec = (command, options = {}) =>
-      exec(`node "${RSTACK_BIN_PATH}" ${command}`, options);
-    await use(execCliAsync);
   },
 });
