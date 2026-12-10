@@ -1,5 +1,6 @@
 import { type ChildProcessWithoutNullStreams, spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import type { TextEdit } from 'vscode-languageserver/node';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { RSTACK_BIN_PATH } from '#test-helpers';
 import { createCliEnv } from './helpers.ts';
@@ -12,13 +13,7 @@ type JsonRpcMessage = {
   error?: { code: number; message: string };
 };
 
-export type Position = { line: number; character: number };
-export type TextEdit = {
-  range: { start: Position; end: Position };
-  newText: string;
-};
-
-export type ShownMessage = { type: number; message: string };
+type ShownMessage = { type: number; message: string };
 
 export type LspClient = {
   notify: (method: string, params: unknown) => void;
