@@ -146,23 +146,3 @@ export function parseCliArgs(args: string[]): ParsedRstackArgs {
     configPath,
   };
 }
-
-export function insertConfigArg(
-  args: string[],
-  option: string,
-  configPath: string,
-): string[] {
-  // Keep the injected config before `--`; arguments after it must remain positional for the child CLI.
-  const terminatorIndex = args.indexOf('--');
-
-  if (terminatorIndex === -1) {
-    return [...args, option, configPath];
-  }
-
-  return [
-    ...args.slice(0, terminatorIndex),
-    option,
-    configPath,
-    ...args.slice(terminatorIndex),
-  ];
-}

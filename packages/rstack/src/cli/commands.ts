@@ -2,8 +2,24 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { logger } from 'rslog';
 import { CLI_CONFIG_PATH_ENV, getConfigState } from './config.ts';
-import { insertConfigArg, parseArgs, parseCliArgs } from './args.ts';
+import { parseArgs, parseCliArgs } from './args.ts';
 import { hasHelpFlag, printCommandHelp } from './help.ts';
+
+const getToolConfigPath = (tool: string): string =>
+  join(import.meta.dirname, `${tool}Config.js`);
+
+function createToolArgv(tool: string, args: string[]): string[] {
+  const argv = [process.execPath, tool, ...args];
+  // Arguments after `--` must remain positional for the child CLI.
+  const terminator = argv.indexOf('--', 2);
+  argv.splice(
+    terminator === -1 ? argv.length : terminator,
+    0,
+    '--config',
+    getToolConfigPath(tool),
+  );
+  return argv;
+}
 
 async function runRsbuildCLI(args: string[]): Promise<void> {
   if (hasHelpFlag(args)) {
@@ -17,15 +33,7 @@ async function runRsbuildCLI(args: string[]): Promise<void> {
     }
   }
 
-  const argv = [
-    process.execPath,
-    'rsbuild',
-    ...insertConfigArg(
-      args,
-      '--config',
-      join(import.meta.dirname, 'rsbuildConfig.js'),
-    ),
-  ];
+  const argv = createToolArgv('rsbuild', args);
 
   const { runCLI } = await import('@rsbuild/core');
   runCLI({ argv });
@@ -55,24 +63,9 @@ async function runRstestCLI(args: string[]): Promise<void> {
     }
   }
 
-  const argv = [
-    process.execPath,
-    'rstest',
-    ...insertConfigArg(
-      args,
-      '--config',
-      join(import.meta.dirname, 'rstestConfig.js'),
-    ),
-  ];
+  const argv = createToolArgv('rstest', args);
 
-  type RunCLI = (options: { argv: string[] }) => void;
-  const rstestCore = (await import('@rstest/core')) as unknown as {
-    runCLI?: RunCLI;
-  };
-  const runCLI =
-    rstestCore.runCLI ??
-    ((await import('@rstest/core/api')) as unknown as { runCLI: RunCLI })
-      .runCLI;
+  const { runCLI } = await import('@rstest/core/api');
   runCLI({ argv });
 }
 
@@ -90,15 +83,7 @@ async function runRslibCLI(args: string[]): Promise<void> {
     }
   }
 
-  const argv = [
-    process.execPath,
-    'rslib',
-    ...insertConfigArg(
-      args,
-      '--config',
-      join(import.meta.dirname, 'rslibConfig.js'),
-    ),
-  ];
+  const argv = createToolArgv('rslib', args);
 
   const { runCLI } = await import('@rslib/core');
   runCLI({ argv });
@@ -129,15 +114,7 @@ async function runRspressCLI(args: string[]): Promise<void> {
     }
   }
 
-  const argv = [
-    process.execPath,
-    'rspress',
-    ...insertConfigArg(
-      args,
-      '--config',
-      join(import.meta.dirname, 'rspressConfig.js'),
-    ),
-  ];
+  const argv = createToolArgv('rspress', args);
 
   try {
     const { runCLI } = await import('@rspress/core');
@@ -153,8 +130,6 @@ async function runRspressCLI(args: string[]): Promise<void> {
   }
 }
 
-const RSLINT_CONFIG_PATH = join(import.meta.dirname, 'rslintConfig.js');
-
 async function runRslintCLI(args: string[]): Promise<void> {
   if (hasHelpFlag(args)) {
     return printCommandHelp('lint');
@@ -169,11 +144,7 @@ async function runRslintCLI(args: string[]): Promise<void> {
     process.env[CLI_CONFIG_PATH_ENV] = configPath;
   }
 
-  const argv = [
-    process.execPath,
-    'rslint',
-    ...insertConfigArg(args, '--config', RSLINT_CONFIG_PATH),
-  ];
+  const argv = createToolArgv('rslint', args);
 
   const { runCLI } = await import('@rslint/core');
   await runCLI({ argv });
@@ -209,7 +180,7 @@ async function runCheckCLI(args: string[]): Promise<void> {
   // Rslint loads its one-shot config through Node's module cache. Import the
   // same URL to read the Rstack config exported for the following fmt phase.
   const { loadedConfig } = (await import(
-    pathToFileURL(RSLINT_CONFIG_PATH).href
+    pathToFileURL(getToolConfigPath('rslint')).href
   )) as typeof import('../rslintConfig.ts');
   const { runFmtCLI } = await import(
     /* rspackChunkName: 'fmt' */
