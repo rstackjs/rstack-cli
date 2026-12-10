@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { getRandomPort, waitFor } from '@rstackjs/test-utils';
-import { test } from '#test-helpers';
+import { BUILD_END_LOG, test } from '#test-helpers';
 
 test('should restart doc dev server when Rstack config changes', async ({
   execCliAsync,
@@ -44,7 +44,7 @@ define.doc({
   execCliAsync(
     `doc --config test-temp-rstack.config.ts --port ${await getRandomPort()}`,
   );
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
   // The build log can arrive before the restart watcher finishes its initial scan.
   await waitFor(100);
   logHelper.clearLogs();
@@ -54,7 +54,7 @@ define.doc({
   await logHelper.expectLog(
     'restarting server as test-temp-rstack.config.ts changed',
   );
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
   await waitFor(100);
   logHelper.clearLogs();
 
@@ -63,7 +63,7 @@ define.doc({
   await logHelper.expectLog(
     'restarting server as test-temp-user-watch.txt changed',
   );
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
 });
 
 test('should restart doc dev server when an imported config file changes', async ({
@@ -98,7 +98,7 @@ define.doc({
   execCliAsync(
     `doc --config test-temp-import.config.ts --port ${await getRandomPort()}`,
   );
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
   await waitFor(100);
   logHelper.clearLogs();
 
@@ -110,7 +110,7 @@ define.doc({
   await logHelper.expectLog(
     'restarting server as test-temp-imported.ts changed',
   );
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
 });
 
 test('should restart doc dev server when an imported shared config changes', async ({
@@ -149,7 +149,7 @@ define.doc({
   );
 
   execCliAsync(`doc --config test-temp-shared.config.ts --port ${port}`);
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
   const initialResponse = await fetch(url);
   expect(await initialResponse.text()).toContain(
     '<title>before import change</title>',
@@ -166,7 +166,7 @@ define.doc({
   );
 
   await logHelper.expectLog('restarting server as test-temp-shared.ts changed');
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
   const updatedResponse = await fetch(url);
   expect(await updatedResponse.text()).toContain(
     '<title>after import change</title>',

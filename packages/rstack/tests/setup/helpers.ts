@@ -13,8 +13,12 @@ export const git = (
 ): SpawnSyncReturns<string> =>
   spawnSync('git', args, { cwd, encoding: 'utf8', env });
 
-export const runGit = (cwd: string, args: string[]): string => {
-  const result = git(cwd, args);
+export const runGit = (
+  cwd: string,
+  args: string[],
+  env?: NodeJS.ProcessEnv,
+): string => {
+  const result = git(cwd, args, env);
   if (result.status !== 0) {
     throw new Error(result.stderr || `Git exited with status ${result.status}`);
   }

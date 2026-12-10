@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { getRandomPort, waitForFile } from '@rstackjs/test-utils';
-import { test } from '#test-helpers';
+import { BUILD_END_LOG, test } from '#test-helpers';
 
 test('should restart dev server and reload config when Rstack config changes', async ({
   prepareDist,
@@ -73,7 +73,7 @@ define.app({
   );
 
   execCliAsync('dev --config test-temp-import.config.ts');
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
   logHelper.clearLogs();
 
   await writeFile(importedFile, '// changed\n');
@@ -119,7 +119,7 @@ define.app({
   );
 
   execCliAsync('dev --config test-temp-shared.config.ts');
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
   const initialResponse = await fetch(url);
   expect(await initialResponse.text()).toContain(
     '<title>before import change</title>',
@@ -137,7 +137,7 @@ define.app({
   );
 
   await logHelper.expectLog('restarting server as test-temp-shared.ts changed');
-  await logHelper.expectBuildEnd();
+  await logHelper.expectLog(BUILD_END_LOG);
   const updatedResponse = await fetch(url);
   expect(await updatedResponse.text()).toContain(
     '<title>after import change</title>',

@@ -10,19 +10,12 @@ import {
 import path from 'node:path';
 import { afterEach, beforeEach } from 'rstack/test';
 import { normalizeHelpOutput, RSTACK_BIN_PATH, test } from '#test-helpers';
-
-const hooksPath = '.rstack/hooks/_';
+import { hooksPath, runGit } from '../../setup/helpers.ts';
 
 let cwd: string;
 let env: NodeJS.ProcessEnv;
 
-const git = (args: string[]): string => {
-  const result = spawnSync('git', args, { cwd, encoding: 'utf8', env });
-  if (result.status !== 0) {
-    throw new Error(result.stderr || `Git exited with status ${result.status}`);
-  }
-  return result.stdout.trim();
-};
+const git = (args: string[]): string => runGit(cwd, args, env);
 
 const initRepository = (): void => {
   git(['init', '--quiet']);
