@@ -71,10 +71,6 @@ const isRelativePathInside = (relativePath: string): boolean =>
 const isPathInside = (rootPath: string, filePath: string): boolean =>
   isRelativePathInside(path.relative(rootPath, filePath));
 
-/** Supports both the legacy tiny-readdir type and Node.js 24 Dirent. */
-const getDirentParentPath = (dirent: Dirent): string =>
-  (dirent as Dirent & { parentPath?: string }).parentPath ?? dirent.path;
-
 const hasBuiltInIgnoredSegment = (
   cwd: string,
   filePath: string,
@@ -399,20 +395,18 @@ const markIgnoredDirents = (
   }
 };
 
-const createTraversalOptions = (
+const discoverDirectoryFiles = async (
+  rootPath: string,
   gitIgnore: GitIgnoreFiles,
   ignoredDirNames: ReadonlySet<string>,
-  signal: { aborted: boolean },
-  onError: (error: unknown) => void,
   isIncluded?: (filePath: string) => boolean,
   isIgnored?: TraversalIgnorePredicate,
-) => {
+): Promise<string[]> => {
   const batchIgnore = isIgnored?.batch;
   const scalarIgnore = batchIgnore ? undefined : isIgnored;
 
-  return {
+  const { files } = await readdir(rootPath, {
     followSymlinks: false,
-    signal,
     ignore: (targetPath: string, targetContext: DirentLike) => {
       // With symlink following disabled, tiny-readdir always provides a Dirent here.
       const dirent = targetContext as Dirent;
@@ -440,73 +434,23 @@ const createTraversalOptions = (
       );
     },
     onDirents: async (dirents: Dirent[]) => {
-      try {
-        const parentPath = getDirentParentPath(dirents[0]);
-        let hasGitIgnore = false;
-
-        for (const dirent of dirents) {
-          if (dirent.name === '.gitignore') {
-            hasGitIgnore = true;
-          }
-        }
-
-        if (hasGitIgnore) {
-          await gitIgnore.load(parentPath);
-        }
-
-        markIgnoredDirents(
-          parentPath,
-          dirents,
-          gitIgnore,
-          ignoredDirNames,
-          isIncluded,
-          batchIgnore,
-        );
-      } catch (error) {
-        onError(error);
+      const parentPath = dirents[0].path;
+      if (dirents.some((dirent) => dirent.name === '.gitignore')) {
+        await gitIgnore.load(parentPath);
       }
 
+      markIgnoredDirents(
+        parentPath,
+        dirents,
+        gitIgnore,
+        ignoredDirNames,
+        isIncluded,
+        batchIgnore,
+      );
       return undefined;
     },
-  };
-};
-
-const discoverDirectoryFiles = async (
-  rootPath: string,
-  gitIgnore: GitIgnoreFiles,
-  ignoredDirNames: ReadonlySet<string>,
-  isIncluded?: (filePath: string) => boolean,
-  isIgnored?: TraversalIgnorePredicate,
-): Promise<string[]> => {
-  let failed = false;
-  let failure: unknown;
-  const signal = { aborted: false };
-  const onError = (error: unknown): void => {
-    if (!failed) {
-      failed = true;
-      failure = error;
-    }
-    signal.aborted = true;
-  };
-
-  const result = await readdir(
-    rootPath,
-    createTraversalOptions(
-      gitIgnore,
-      ignoredDirNames,
-      signal,
-      onError,
-      isIncluded,
-      isIgnored,
-    ),
-  );
-
-  // tiny-readdir only handles fulfilled onDirents promises, so rethrow after its counter settles.
-  if (failed) {
-    throw failure;
-  }
-
-  return result.files;
+  });
+  return files;
 };
 
 const normalizeGlob = (cwd: string, pattern: string): string => {
