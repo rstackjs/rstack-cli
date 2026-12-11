@@ -39,7 +39,7 @@ catalog:
   '@rstackjs/test-utils': ^1.0.0
   '@rstest/adapter-rsbuild': '1.0.0-beta.2'
   '@rstest/adapter-rslib': '1.0.0-beta.2'
-  '@rstest/core': '1.0.0-beta.2'
+  '@rstest/core': '1.0.0-rc.0'
   '@swc-next/parser': '~0.10.1'
   '@testing-library/dom': '^10.4.2'
   '@testing-library/jest-dom': '^8.0.0'
