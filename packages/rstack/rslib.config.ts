@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { defineConfig } from '@rslib/core';
 import prettierPkgJson from 'prettier/package.json' with { type: 'json' };
+import swcFormatterPkgJson from './node_modules/@swc-next/formatter-prettier-plugin/package.json' with { type: 'json' };
 import pkgJson from './package.json' with { type: 'json' };
 
 const fullyMinifiedChunks =
@@ -38,6 +39,7 @@ export default defineConfig({
     define: {
       PRETTIER_VERSION: JSON.stringify(prettierPkgJson.version),
       RSTACK_VERSION: JSON.stringify(pkgJson.version),
+      SWC_FORMATTER_VERSION: JSON.stringify(swcFormatterPkgJson.version),
     },
   },
   output: {
