@@ -235,9 +235,9 @@ catalogs:
     '@rstest/core':
       specifier: 1.0.0-rc.0
       version: 1.0.0-rc.0
-    '@swc-next/parser':
-      specifier: ~0.10.1
-      version: 0.10.1
+    '@swc-next/formatter-prettier-plugin':
+      specifier: ~0.12.0
+      version: 0.12.0
     '@testing-library/dom':
       specifier: ^10.4.2
       version: 10.4.2
@@ -562,9 +562,9 @@ importers:
       '@rstest/core':
         specifier: 'catalog:'
         version: 1.0.0-rc.0(happy-dom@21.0.4)
-      '@swc-next/parser':
+      '@swc-next/formatter-prettier-plugin':
         specifier: 'catalog:'
-        version: 0.10.1
+        version: 0.12.0(prettier@3.10.2)
       prettier:
         specifier: 'catalog:'
         version: 3.10.2
@@ -1695,6 +1695,95 @@ packages:
     resolution: {integrity: sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ==}
     peerDependencies:
       acorn: ^8.9.0
+
+  '@swc-next/formatter-prettier-plugin-binding-darwin-arm64@0.12.0':
+    resolution: {integrity: sha512-KMvUh1uJ9XcE8EQGiNYeF5cbfSXKgvfAlOBrJ6W18jyAmn9+cGkiiDRWVET0O188NJe+fYIQq6DkSZxV8cd7QQ==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@swc-next/formatter-prettier-plugin-binding-darwin-x64@0.12.0':
+    resolution: {integrity: sha512-SlgZatJmNXp0ZfGhg2upb6ZVpTXMnz8bEMyY0nlVClJuwIxNB7x22DfOApe+wxe+TUfgow1GCIW/F7s7Dr/Kwg==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-arm-gnueabihf@0.12.0':
+    resolution: {integrity: sha512-Nwcr5pQRLkv8kWm+efdVbJ0omAwoPnxb1UKP45kvTj8RRXJcEEgoXGAhsGWk6VS8JlICQcbbWoFyoxhsqEZ9Vg==}
+    cpu: [arm]
+    os: [linux]
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-arm64-gnu@0.12.0':
+    resolution: {integrity: sha512-DgIWmXTOYPGxEm2qzTslQQZelC+HgiJLQC6yaELpPl4K0WsRxQQjg9vjhGXC8ObeJPV2D0YnaFO52Cg7ZYQ3Gg==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-arm64-musl@0.12.0':
+    resolution: {integrity: sha512-9E96ir0gAntNrZgGkHaj+ywsxTp5YGRkQ0xXsrZNWukE9FmEeO7CuUxCDrTckPi/APkJkjjl3zzE1imO1NPsAw==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-ppc64-gnu@0.12.0':
+    resolution: {integrity: sha512-AIL1BkHYNCtd+Y4h3X9khNHr9GicO0n3pohXHOTTAosRHqbifcMcvmS1uiQYTzU2fAtEUDfIWiZp3RNcn1iqcw==}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-riscv64-gnu@0.12.0':
+    resolution: {integrity: sha512-qKzpWlWcz/g5vQvS5FsUSLDODO0yxynrBUJnfcwH8sLVYp7od8EFZJAK8mrDt5sHyzVD5Bcp62aCRvhu3vF/Ww==}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-riscv64-musl@0.12.0':
+    resolution: {integrity: sha512-vV+QPxJbwIuVTmsKkC9yVFONZ8C5yBc69BLSg98WUB6/JE2goA2VQu5l4615h77KVzX5RoFvNqpI8Nrz7OpmeA==}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [musl]
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-s390x-gnu@0.12.0':
+    resolution: {integrity: sha512-HY9DBpyJnL3PmZHDbTRWN5EHP7ZILYwSxvGnGhGyfdTsaQylvBB0QN8iUUfSanER//jWDJy4bvpibaMEx2Sg6w==}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-x64-gnu@0.12.0':
+    resolution: {integrity: sha512-hZCNWL7QhZSWqVj+Wlk746DN3MUARh9Tu5tRpTDM2tO3dRRn6LY5S42dOC/CQbKI4XhU/5M3Pt93OB7L34xmJQ==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-x64-musl@0.12.0':
+    resolution: {integrity: sha512-uUAd0CTduRKfp2YkpTSHnCwVxKSJsgrR0HHdOu0WJVmcu2cfAnh5hFdBYO908CKYflwQdAUQ1tTWT7TM5C58Tg==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@swc-next/formatter-prettier-plugin-binding-win32-arm64-msvc@0.12.0':
+    resolution: {integrity: sha512-69eGIMSCHpeQxAL/ppT6FskBbGEaXAqY2jkovF8vTy5hYYS/cCOKgI9yAzImdmAuAl4Rb1xL0TpABWVRNAYHrQ==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@swc-next/formatter-prettier-plugin-binding-win32-ia32-msvc@0.12.0':
+    resolution: {integrity: sha512-vv7XKc0VYI7+vAZeRAH6rv3HHk+OFeYR27MhMEOquRCcz2LKIxBrpFmQ52iOfr2w+4w/Fct2eBe50hNxZa6vAg==}
+    cpu: [ia32]
+    os: [win32]
+
+  '@swc-next/formatter-prettier-plugin-binding-win32-x64-msvc@0.12.0':
+    resolution: {integrity: sha512-uhIB38v6PphSnAgHdT8xOIekjnr7KwVUZCkaM62OD/RsrAYj0x4GYBXMDXIFOtsuv9PksgMZP4aMC9lCEklRMA==}
+    cpu: [x64]
+    os: [win32]
+
+  '@swc-next/formatter-prettier-plugin@0.12.0':
+    resolution: {integrity: sha512-I2tSsqq7PLNKQUNZv6c4DHpmwCrF6E0qE9OdBPS1oXHbIeGQU/ZQfouoe8/nNkJ03OnL06XyNC8rP1G/OfWh6Q==}
+    peerDependencies:
+      '@swc-next/formatter-prettier-plugin-wasm': 0.12.0
+      prettier: 3.10.1
+    peerDependenciesMeta:
+      '@swc-next/formatter-prettier-plugin-wasm':
+        optional: true
+      prettier:
+        optional: true
 
   '@swc-next/parser-binding-darwin-arm64@0.10.1':
     resolution: {integrity: sha512-lWMqNiG+2mlPO7eYkHMTPGMavuFAeSpk6a7Y/QRoF3Fp/YKMdZbIsFOjoE9fCHEBYZU3Ekvu+eI1LlvsmRV6vw==}
@@ -4210,6 +4299,66 @@ snapshots:
   '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.0)':
     dependencies:
       acorn: 8.19.0
+
+  '@swc-next/formatter-prettier-plugin-binding-darwin-arm64@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-darwin-x64@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-arm-gnueabihf@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-arm64-gnu@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-arm64-musl@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-ppc64-gnu@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-riscv64-gnu@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-riscv64-musl@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-s390x-gnu@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-x64-gnu@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-linux-x64-musl@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-win32-arm64-msvc@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-win32-ia32-msvc@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin-binding-win32-x64-msvc@0.12.0':
+    optional: true
+
+  '@swc-next/formatter-prettier-plugin@0.12.0(prettier@3.10.2)':
+    optionalDependencies:
+      '@swc-next/formatter-prettier-plugin-binding-darwin-arm64': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-darwin-x64': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-linux-arm-gnueabihf': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-linux-arm64-gnu': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-linux-arm64-musl': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-linux-ppc64-gnu': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-linux-riscv64-gnu': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-linux-riscv64-musl': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-linux-s390x-gnu': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-linux-x64-gnu': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-linux-x64-musl': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-win32-arm64-msvc': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-win32-ia32-msvc': 0.12.0
+      '@swc-next/formatter-prettier-plugin-binding-win32-x64-msvc': 0.12.0
+      prettier: 3.10.2
 
   '@swc-next/parser-binding-darwin-arm64@0.10.1':
     optional: true

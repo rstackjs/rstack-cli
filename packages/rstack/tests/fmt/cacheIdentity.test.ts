@@ -2,6 +2,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import prettierPkgJson from 'prettier/package.json' with { type: 'json' };
 import { expect, test } from 'rstack/test';
+import swcFormatterPkgJson from '../../node_modules/@swc-next/formatter-prettier-plugin/package.json' with { type: 'json' };
 import pkgJson from '../../package.json' with { type: 'json' };
 import { cacheHashLength, createCacheHash } from '../../src/fmt/cacheHash.ts';
 import {
@@ -87,6 +88,7 @@ test('includes formatter implementation versions in the namespace', () => {
     fmtCacheVersion,
     pkgJson.version,
     prettierPkgJson.version,
+    swcFormatterPkgJson.version,
   ]);
 });
 

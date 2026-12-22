@@ -9,10 +9,14 @@ import { PackageManagerTabs } from '@rspress/core/theme';
 Rstack CLI 提供了基于 [Prettier](https://prettier.io/) 的格式化工具。相比直接使用 Prettier，`rs fmt` 的性能更好，主要得益于以下三点：
 
 - **并行格式化**：通过 worker 池并行格式化文件。
-- **SWC Next 解析器**：默认使用高性能的 [SWC Next](https://www.npmjs.com/package/@swc-next/parser) 解析器处理 JavaScript、JSX 和 TypeScript 文件。
+- **SWC Next 格式化器**：默认使用官方 [SWC Next Prettier 插件](https://www.npmjs.com/package/@swc-next/formatter-prettier-plugin) 处理 JavaScript、JSX、TypeScript 和 TSX 文件。
 - **持久化缓存**：基于文件内容缓存结果，后续运行可以跳过未变化文件的格式化。
 
 `rs fmt` 兼容 Prettier 的选项和插件，并提供更多内置能力，例如支持[排序 package.json 字段](#sort-package-json)。
+
+SWC Next 格式化器仍处于实验阶段，输出可能与 Prettier 不同。它也会格式化 Markdown 和 MDX 中的 JavaScript 和 TypeScript 代码块，文档的其余部分由 Prettier 处理。
+
+如需使用 Prettier 内置的格式化器，可将 `parser` 设为 `'babel'` 或 `'typescript'`。自动选择解析器时，如果指定了格式化范围，或项目插件覆盖了 JavaScript、TypeScript 解析器或 ESTree 打印器，`rs fmt` 会使用 Prettier。显式指定 SWC 解析器时不支持范围格式化。
 
 ## 基本用法 \{#basic-usage}
 
