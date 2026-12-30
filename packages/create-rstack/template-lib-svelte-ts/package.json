@@ -24,13 +24,13 @@
   },
   "devDependencies": {
     "@rsbuild/plugin-svelte": "^2.0.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "happy-dom": "^21.0.4",
     "prettier-plugin-svelte": "^4.2.0",
     "rstack": "^0.10.3",
-    "svelte": "^5.60.0",
-    "svelte-check": "^4.7.9",
-    "svelte2tsx": "^0.7.64",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "svelte2tsx": "^0.7.68",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {

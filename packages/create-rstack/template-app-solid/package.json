@@ -14,7 +14,7 @@
     "test:watch": "rs test --watch"
   },
   "dependencies": {
-    "solid-js": "^2.0.4"
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
     "@rsbuild/plugin-babel": "^2.1.0",
