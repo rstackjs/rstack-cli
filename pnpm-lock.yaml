@@ -188,8 +188,8 @@ catalogs:
       specifier: ^3.11.1
       version: 3.11.1
     '@rsbuild/core':
-      specifier: ~2.3.10
-      version: 2.3.10
+      specifier: ~2.4.0
+      version: 2.4.0
     '@rsbuild/plugin-react':
       specifier: ^2.1.1
       version: 2.1.1
@@ -552,7 +552,7 @@ importers:
     dependencies:
       '@rsbuild/core':
         specifier: 'catalog:'
-        version: 2.3.10
+        version: 2.4.0
       '@rslib/core':
         specifier: 'catalog:'
         version: 1.1.5(typescript@7.0.2)
@@ -586,7 +586,7 @@ importers:
         version: 1.0.0
       '@rstest/adapter-rsbuild':
         specifier: 'catalog:'
-        version: 1.0.0(@rsbuild/core@2.3.10)(@rstest/core@1.0.1)
+        version: 1.0.0(@rsbuild/core@2.4.0)(@rstest/core@1.0.1)
       '@rstest/adapter-rslib':
         specifier: 'catalog:'
         version: 1.0.0(@rslib/core@1.1.5)(@rstest/core@1.0.1)
@@ -4023,6 +4023,15 @@ snapshots:
     transitivePeerDependencies:
       - '@rspack/core'
 
+  '@rsbuild/plugin-react@2.1.1(@rsbuild/core@2.4.0)(@rspack/core@2.3.7)':
+    dependencies:
+      '@rspack/plugin-react-refresh': 2.0.2(@rspack/core@2.3.7)(react-refresh@0.19.0)
+      react-refresh: 0.19.0
+    optionalDependencies:
+      '@rsbuild/core': 2.4.0
+    transitivePeerDependencies:
+      - '@rspack/core'
+
   '@rsbuild/plugin-sass@2.1.0(@rsbuild/core@2.3.10)':
     dependencies:
       deepmerge: 4.3.1
@@ -4227,8 +4236,8 @@ snapshots:
     dependencies:
       '@mdx-js/mdx': 3.1.1(supports-color@8.1.1)
       '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
-      '@rsbuild/core': 2.3.10
-      '@rsbuild/plugin-react': 2.1.1(@rsbuild/core@2.3.10)(@rspack/core@2.3.7)
+      '@rsbuild/core': 2.4.0
+      '@rsbuild/plugin-react': 2.1.1(@rsbuild/core@2.4.0)(@rspack/core@2.3.7)
       '@rspress/shared': 2.1.6(supports-color@8.1.1)
       '@shikijs/rehype': 4.3.1
       '@shikijs/transformers': 4.6.0
@@ -4280,7 +4289,7 @@ snapshots:
 
   '@rspress/shared@2.1.6(supports-color@8.1.1)':
     dependencies:
-      '@rsbuild/core': 2.3.10
+      '@rsbuild/core': 2.4.0
       '@shikijs/rehype': 4.3.1
       '@types/react': 19.3.3
       mdast-util-mdx-jsx: 3.2.2(supports-color@8.1.1)
@@ -4304,9 +4313,9 @@ snapshots:
 
   '@rstackjs/test-utils@1.0.0': {}
 
-  '@rstest/adapter-rsbuild@1.0.0(@rsbuild/core@2.3.10)(@rstest/core@1.0.1)':
+  '@rstest/adapter-rsbuild@1.0.0(@rsbuild/core@2.4.0)(@rstest/core@1.0.1)':
     dependencies:
-      '@rsbuild/core': 2.3.10
+      '@rsbuild/core': 2.4.0
       '@rstest/core': 1.0.1(happy-dom@21.0.4)
 
   '@rstest/adapter-rslib@1.0.0(@rslib/core@1.1.5)(@rstest/core@1.0.1)':
