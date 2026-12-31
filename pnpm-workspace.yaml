@@ -37,8 +37,8 @@ catalog:
   '@rstackjs/maintainer-skills': '^1.0.1'
   '@rstackjs/skills': '^1.0.1'
   '@rstackjs/test-utils': ^1.0.0
-  '@rstest/adapter-rsbuild': '1.0.1'
-  '@rstest/adapter-rslib': '1.0.1'
+  '@rstest/adapter-rsbuild': '1.0.2'
+  '@rstest/adapter-rslib': '1.0.2'
   '@rstest/core': '1.0.1'
   '@swc-next/parser': '~0.12.0'
   '@testing-library/dom': '^10.4.2'
@@ -67,7 +67,7 @@ catalog:
   'rspress-plugin-font-open-sans': '^1.0.4'
   # v4 requires Node.js 22.
   'sort-package-json': '3.7.1'
-  svelte: '^5.63.0'
+  svelte: '^5.64.0'
   tinypool: '2.2.0'
   tiny-readdir: 3.1.2
   'typescript': '^7.1.2'
